@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Prediction Result</title>
+
+    <style>
+
+        body{
+            background-image: url("{{ url_for('static', filename='Indian Bank Personal Loan_1742386477.png') }}");
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            text-align:center;
+            margin-top:100px;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color:#1f4e79;
+        }
+
+        .approved{
+            color:green;
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        .rejected{
+            color:red;
+            font-size:30px;
+            font-weight:bold;
+        }
+
+        a{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#1f4e79;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        a:hover{
+            background:#163b5f;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Loan Approval Prediction</h1>
+
+{% if prediction == "✅ Loan Approved" %}
+
+<h2 class="approved">{{ prediction }}</h2>
+
+<p>
+Congratulations! Your loan application has been approved.
+</p>
+
+{% else %}
+
+<h2 class="rejected">{{ prediction }}</h2>
+
+<p>
+Sorry! Your loan application could not be approved.
+Please check your details and try again.
+</p>
+
+{% endif %}
+
+<a href="/">Predict Again</a>
+
+</div>
+
+</body>
+</html>
